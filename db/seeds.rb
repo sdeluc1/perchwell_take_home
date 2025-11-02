@@ -26,6 +26,7 @@ custom_field7 = CustomField.create!(client: client4, name: "exterior_color", lab
 custom_field8 = CustomField.create!(client: client4, name: "type_of_walkway", label: "Type of Walkway", field_type: "enum", field_options: ["Brick", "Concrete", "None"])
 custom_field9 = CustomField.create!(client: client5, name: "number_of_units", label: "Number of Units", field_type: "number")
 custom_field10 = CustomField.create!(client: client5, name: "heating_type", label: "Heating Type", field_type: "enum", field_options: ["Central", "Electric", "None"])
+custom_field11 = CustomField.create!(client: client1, name: "parking_spaces", label: "Parking Spaces", field_type: "number")
 
 # Create sample building custom field values
 BuildingCustomFieldValue.create!(building: building1, custom_field: custom_field1, value: "5")
