@@ -1,6 +1,4 @@
-class BuildingsController < ApplicationController
-    skip_before_action :verify_authenticity_token
-
+class Api::V1::BuildingsController < Api::V1::ApiController
     def index
         buildings =
             Building

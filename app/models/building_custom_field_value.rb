@@ -2,6 +2,7 @@ class BuildingCustomFieldValue < ApplicationRecord
     belongs_to :building
     belongs_to :custom_field
 
+    validates :value, presence: true
     validate :valid_field_type_value
 
     private
