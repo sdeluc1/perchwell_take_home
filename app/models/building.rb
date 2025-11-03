@@ -1,3 +1,5 @@
+# app/models/building.rb
+# Model representing a building belonging to a client
 class Building < ApplicationRecord
     belongs_to :client
     has_many :building_custom_field_values, dependent: :destroy
@@ -13,6 +15,8 @@ class Building < ApplicationRecord
         # Creates a hash mapping custom_field_id to BuildingCustomFieldValue for quick lookup
         values_by_field_id = building_custom_field_values.index_by(&:custom_field_id)
 
+        # Iterates over all custom fields for the client to build the result hash
+        # If a value exists for the field, it uses that; otherwise, it uses an empty string
         client.custom_fields.each_with_object({}) do |custom_field, hash|
             field_val = values_by_field_id[custom_field.id]
             hash[custom_field.name] = field_val ? field_val.value : ""

@@ -1,4 +1,6 @@
 class Api::V1::BuildingsController < Api::V1::ApiController
+    # GET /api/v1/buildings
+    # Fetches a paginated list of buildings with associated client and custom field values
     def index
         buildings =
             Building
@@ -14,6 +16,9 @@ class Api::V1::BuildingsController < Api::V1::ApiController
         render json: { status: "error", message: e.message }, status: :internal_server_error
     end
 
+    # POST /api/v1/buildings
+    # Creates a new building with associated custom field values
+    # Custom field values are passed as nested attributes
     def create
         building = Building.new(building_params)
 
@@ -24,6 +29,9 @@ class Api::V1::BuildingsController < Api::V1::ApiController
         end
     end
 
+    # PUT /api/v1/buildings/:id
+    # Updates an existing building and its custom field values
+    # Custom field values are passed as nested attributes
     def update
         building = Building.find(params[:id])
         if building.update(building_params)
@@ -35,6 +43,7 @@ class Api::V1::BuildingsController < Api::V1::ApiController
 
     private
 
+    # Helper method to format building JSON with custom field values
     def building_json(building)
         {
             id: building.id,
@@ -46,6 +55,8 @@ class Api::V1::BuildingsController < Api::V1::ApiController
         }.merge(building.custom_field_values_hash)
     end
 
+    # Strong parameters for building creation and update
+    # Allows nested attributes for building custom field values
     def building_params
         params.require(:building).permit(
             :id, :address, :city, :state, :zip, :client_id,
