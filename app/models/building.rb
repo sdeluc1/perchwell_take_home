@@ -3,6 +3,8 @@ class Building < ApplicationRecord
     has_many :building_custom_field_values, dependent: :destroy
     has_many :custom_fields, through: :client
 
+    accepts_nested_attributes_for :building_custom_field_values
+
     validates :address, :city, :state, :zip, presence: true
 
     # Returns a hash of custom field names to their corresponding values for this building
